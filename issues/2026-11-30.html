@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frontier Notes, 30 Nov 2026</title>
+<meta name="fn-date" content="2026-11-30">
+<meta name="fn-headline" content="VP ≠ VNP, twice in one day, and a matrix multiplication exponent of 9/4">
+<meta name="fn-summary" content="Anthropic and OpenAI post Lean-checked proofs of Valiant’s conjecture, built on a new geometry of tensors, and OpenAI claims ω = 9/4. Also: a reported quantum algorithm for module lattices (paper pending), strongly polynomial linear programming, a 76,000-line RH proof, unforced Navier–Stokes blowup, Claude on black holes, and measurement-free error correction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F4F6; --surface:#FFFFFF; --ink:#18212E; --muted:#576170; --rule:#D3D9E1;
+  --cobalt:#2B54A0; --cobalt-soft:#E3EAF6; --track:#C9D2DE;
+  --math:#2B54A0; --sci:#2E7458;
+  --c-peer:#2E7458; --c-pre:#80682A; --c-co:#7A3D76; --c-lean:#2B54A0; --c-rev:#4B6672; --c-soc:#9A4545;
+  --panel:#E9EDF2;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+  --sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#10151C; --surface:#18202A; --ink:#E4E9F0; --muted:#9AA5B4; --rule:#2B3542;
+    --cobalt:#86A8EA; --cobalt-soft:#1E2B42; --track:#34404F;
+    --math:#86A8EA; --sci:#6CC39C;
+    --c-peer:#6CC39C; --c-pre:#D2B56A; --c-co:#D39BCF; --c-lean:#86A8EA; --c-rev:#9DB8C4; --c-soc:#E39191;
+    --panel:#1C2530;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10151C; --surface:#18202A; --ink:#E4E9F0; --muted:#9AA5B4; --rule:#2B3542;
+  --cobalt:#86A8EA; --cobalt-soft:#1E2B42; --track:#34404F;
+  --math:#86A8EA; --sci:#6CC39C;
+  --c-peer:#6CC39C; --c-pre:#D2B56A; --c-co:#D39BCF; --c-lean:#86A8EA; --c-rev:#9DB8C4; --c-soc:#E39191;
+  --panel:#1C2530;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.68}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:42rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--cobalt);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:4px}
+img{max-width:100%}
+
+/* masthead */
+header.mast{padding:2.5rem 0 1.25rem}
+.mast h1{font-family:var(--sans);font-weight:700;font-size:clamp(2rem,6vw,2.75rem);letter-spacing:-0.02em;line-height:1.05;margin:0}
+.mast p.dek{font-family:var(--sans);color:var(--muted);margin:.6rem 0 0;font-size:1rem;line-height:1.45}
+.mast .meta{font-family:var(--sans);font-size:.875rem;color:var(--muted);margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.35rem 1.1rem}
+.mast .meta strong{color:var(--ink);font-weight:600}
+
+/* player */
+.player{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--rule);box-shadow:0 1px 0 var(--rule)}
+.player .wrap{padding-top:.7rem;padding-bottom:.75rem}
+.prow{display:flex;align-items:center;gap:.75rem}
+.play{flex:none;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--cobalt);color:var(--surface);display:grid;place-items:center;cursor:pointer}
+.play svg{width:1.25rem;height:1.25rem;fill:currentColor}
+.ptext{flex:1;min-width:0;font-family:var(--sans)}
+.ptext .now{font-weight:600;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptext .sub{font-size:.8rem;color:var(--muted)}
+.ctrl{display:flex;gap:.35rem;align-items:center;font-family:var(--sans)}
+.ib{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:8px;height:2.25rem;min-width:2.25rem;padding:0 .5rem;cursor:pointer;font:inherit;font-size:.85rem}
+.ib svg{width:1rem;height:1rem;fill:currentColor;vertical-align:middle}
+select.ib{padding:0 .35rem}
+.track{display:flex;gap:4px;margin-top:.65rem}
+.seg{position:relative;height:28px;border:0;padding:0;background:var(--track);border-radius:3px;cursor:pointer;overflow:hidden;color:transparent}
+.seg .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--seg-c,var(--cobalt));transition:width .3s linear}
+.seg .lbl{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:.7rem;font-weight:600;color:var(--ink);white-space:nowrap;mix-blend-mode:normal;pointer-events:none}
+.seg.done .lbl,.seg.active .lbl{color:var(--surface)}
+.seg[data-kind="sci"]{--seg-c:var(--sci)}
+.seg.done .fill{width:100%}
+.pnote{font-family:var(--sans);font-size:.78rem;color:var(--muted);margin:.5rem 0 0;line-height:1.4}
+.pnote[hidden]{display:none}
+@media (max-width:520px){
+  .ctrl .hide-s{display:none}
+  .seg .lbl{font-size:.62rem;left:4px}
+}
+
+/* body */
+main{padding-bottom:3rem}
+.intro{margin:1.75rem 0 0}
+.intro p{margin:.6rem 0}
+.legend{font-family:var(--sans);font-size:.85rem;background:var(--panel);border-radius:10px;padding:.9rem 1rem;margin:1.25rem 0 0}
+.legend p{margin:0 0 .5rem;color:var(--muted)}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.legend li{display:flex;gap:.5rem;align-items:baseline}
+h2.group{font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--muted);margin:3rem 0 0;padding-top:.75rem;border-top:2px solid var(--ink);display:flex;justify-content:space-between}
+h2.group span:last-child{font-weight:500}
+article{margin-top:2.25rem}
+article h3{font-family:var(--sans);font-size:clamp(1.35rem,3.6vw,1.65rem);line-height:1.2;letter-spacing:-0.01em;margin:0 0 .6rem;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1rem;padding:0;list-style:none}
+.chip{font-family:var(--sans);font-size:.75rem;font-weight:600;line-height:1;padding:.32rem .55rem;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.chip.peer{color:var(--c-peer)} .chip.pre{color:var(--c-pre)} .chip.co{color:var(--c-co)}
+.chip.lean{color:var(--c-lean)} .chip.rev{color:var(--c-rev)} .chip.soc{color:var(--c-soc)}
+article p{margin:.75rem 0}
+.intuition{background:var(--panel);border-left:3px solid var(--cobalt);border-radius:0 10px 10px 0;padding:.4rem 1.1rem .6rem;margin:1.25rem 0}
+article.sci .intuition{border-left-color:var(--sci)}
+.intuition h4,.take h4{font-family:var(--sans);font-size:.95rem;margin:.6rem 0 .1rem;font-weight:700}
+.intuition ol{padding-left:1.2rem;margin:.4rem 0}
+.intuition li{margin:.45rem 0}
+.take h4{margin-top:1.25rem}
+.math{font-family:var(--serif);font-style:italic;white-space:nowrap}
+.src{font-family:var(--sans);font-size:.8rem;color:var(--muted);margin-top:1rem;line-height:1.5}
+.src a{color:var(--muted)}
+.mine{font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--muted)}
+details.script{font-family:var(--sans);margin:3rem 0 0;border-top:1px solid var(--rule);padding-top:1rem}
+details.script summary{cursor:pointer;font-weight:600}
+details.script .sc{font-family:var(--serif);font-size:1rem;margin-top:.75rem}
+details.script .sc p{margin:.6rem 0}
+.copybtn{margin-top:.5rem}
+footer{font-family:var(--sans);font-size:.8rem;color:var(--muted);padding:2rem 0 3rem;border-top:1px solid var(--rule);margin-top:2.5rem}
+.speaking{background:var(--cobalt-soft);border-radius:4px;box-shadow:0 0 0 4px var(--cobalt-soft)}
+@media (prefers-reduced-motion:reduce){.seg .fill{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="mast wrap">
+  <h1>Frontier Notes</h1>
+  <p class="dek">AI-driven results in mathematics and cryptography, plus the best of physics and chemistry. Listen first, read what grabs you.</p>
+  <div class="meta"><span><a href="../" style="color:inherit">Frontier Notes archive</a></span><span><strong>Issue 6</strong>, Monday 30 November 2026</span><span>Covers roughly 23 – 30 November, with two catch-ups</span><span>About 10 min to read, 3 min to listen</span></div>
+</header>
+
+<div class="player" id="listen" aria-label="Audio briefing">
+  <div class="wrap">
+    <div class="prow">
+      <button class="play" id="playBtn" aria-label="Play audio briefing">
+        <svg id="icoPlay" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+      </button>
+      <div class="ptext">
+        <div class="now" id="nowTitle">Audio briefing, about 3 minutes</div>
+        <div class="sub" id="nowSub">Tap a segment to jump to a story</div>
+      </div>
+      <div class="ctrl">
+        <button class="ib hide-s" id="prevBtn" aria-label="Previous story"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="ib hide-s" id="nextBtn" aria-label="Next story"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+        <select class="ib" id="rate" aria-label="Speaking speed">
+          <option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option>
+        </select>
+      </div>
+    </div>
+    <div class="track" id="track" role="group" aria-label="Stories in the audio briefing"></div>
+    <p class="pnote" id="pnote">Neural voice recorded for this issue. In most mobile browsers it keeps playing with the screen locked, with controls on your lock screen.</p>
+    <audio id="aud" preload="metadata" src="../audio/2026-11-30.mp3"></audio>
+    <script type="application/json" id="audio-meta">{"starts": [0.0, 17.86, 55.92, 79.84, 95.51, 108.29, 117.01, 135.9, 145.83], "dur": 161.4}</script>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section class="intro">
+  <p>On 23 November, Anthropic and OpenAI each posted a Lean-checked proof that VP ≠ VNP. That is Valiant’s 47-year-old algebraic analogue of P ≠ NP. The next day OpenAI claimed that the matrix multiplication exponent is exactly 9/4. Both rest on one new idea, a geometry of tensors. That’s the deep dive. In cryptography, a week of rumors narrowed to something concrete. Anthropic is reported to be about to publish a quasipolynomial <em>quantum</em> algorithm for structured lattices, the mathematics under ML-KEM and ML-DSA. The paper is not yet public. Also: OpenAI claims Smale’s ninth problem, and the Riemann hypothesis proof shrinks to 76,000 lines. In physics: a catch-up on Navier–Stokes blowup without forcing, Claude on two black-hole problems, and error correction past break-even with no measurements. Disclosure: Claude writes this newsletter, and several stories involve Anthropic.</p>
+  <div class="legend">
+    <p>How to read the labels on each story</p>
+    <ul>
+      <li><span class="chip peer">Peer-reviewed</span><span>Published in a reviewed journal or conference.</span></li>
+      <li><span class="chip pre">Preprint</span><span>Public paper, not yet reviewed.</span></li>
+      <li><span class="chip co">Company claim</span><span>Announced by the lab that produced it.</span></li>
+      <li><span class="chip lean">Machine-checked</span><span>Formal proof in Lean exists. This checks the formal statement, not whether it matches the famous conjecture.</span></li>
+      <li><span class="chip rev">Expert review</span><span>Named outside experts are examining it or have independently reworked it.</span></li>
+      <li><span class="chip soc">Opinion</span><span>Social-media argument or prediction, not a result.</span></li>
+    </ul>
+  </div>
+</section>
+
+<h2 class="group"><span>Math &amp; crypto</span><span>about 70%</span></h2>
+
+<article id="vpvnp">
+  <h3>VP ≠ VNP, twice in one day, and a matrix multiplication exponent of 9/4</h3>
+  <ul class="chips"><li class="chip co">Company claim: Anthropic and OpenAI</li><li class="chip lean">Machine-checked: Lean (Anthropic’s main theorem in full; OpenAI’s in part)</li><li class="chip pre">Preprints: 1 Anthropic paper, 8 OpenAI manuscripts</li><li class="chip soc">Opinion: Aaronson’s blog; no named specialist verdict yet</li></ul>
+
+  <p>On Monday 23 November, Anthropic posted a 70-page paper credited to Claude, “VP ≠ VNP over every field”, with a Lean formalization in its <code>formal-math</code> repository. The paper proves that every arithmetic circuit for the <span class="math">m</span>×<span class="math">m</span> permanent needs more than <span class="math">m</span><sup><span class="math">c</span>(log <span class="math">m</span>)<sup>1/3</sup></sup> gates. That is 2<sup>Ω((log <span class="math">m</span>)<sup>4/3</sup>)</sup>, which is superpolynomial. The bound holds in every characteristic except 2, and the Hamiltonian cycle polynomial needs as many gates over every field. It also holds for approximate (“border”) circuits. The previous best for unrestricted circuits was Baur and Strassen’s Ω(<span class="math">n</span> log <span class="math">d</span>) from 1983. The README says no human mathematician has checked the proof. The Lean statement imports only Mathlib, and Comparator rechecks the proofs with a second kernel, nanoda. Later that day, OpenAI posted its own proof, which it says was found on 6 November. Scott Aaronson reports its bound as exp(Ω(log<sup>5/4</sup> <span class="math">n</span>)).</p>
+  <p>On 24 November, OpenAI added seven manuscripts in a family it calls Euclidean tensor geometry. The claims are these. Permanent and Hamiltonian-cycle circuits need exp(<span class="math">c</span>(log <span class="math">N</span>)<sup>2</sup>/(log log <span class="math">N</span>)<sup>2</sup>) gates. Formulas, branching programs, circuits and VNP are all strictly separated, which it calls the full Valiant hierarchy. The matrix multiplication exponent is exactly 9/4 over every field: the upper bound comes from OpenAI’s autumn releases, and the new lower bound is <span class="math">n</span><sup>9/4</sup>/2 multiplications. Finite abelian Fourier transforms need, and can be done with, <span class="math">N</span>(log <span class="math">N</span>)<sup>1/2+o(1)</sup> two-input linear gates. And the Erdős–Rado sunflower conjecture holds for a fixed number of petals. The Lean coverage is real but partial. Lean proves ω = 9/4 for division-free circuits and every separation in the hierarchy. The explicit constants, the <span class="math">n</span><sup>9/4</sup>/2 bound and the sunflower base are not formalized. Doğan, Lysikov, Sakabe and Walter have already posted an exposition that reworks the 9/4 argument.</p>
+
+  <div class="intuition">
+    <h4>The intuition: tensors with a geography</h4>
+    <p>This follows the overview in Anthropic’s paper. OpenAI’s abstracts describe the same objects.</p>
+    <ol>
+      <li><strong>From a circuit to a cut.</strong> Take a polynomial that is linear in each of <span class="math">k</span> blocks of variables, and arrange its coefficients as a tensor with one index per block. A circuit with <span class="math">L</span> gates writes this tensor as at most 2<sup><span class="math">k</span></sup> pieces. Each piece has rank at most <span class="math">L</span> across some balanced split of the blocks. This is the old depth-reduction trick.</li>
+      <li><strong>Strassen’s yardsticks.</strong> Strassen studied functions on tensors that multiply under tensor products and can only shrink under linear maps. Each such function puts a distance on the tensor’s indices: an identity matrix of size <span class="math">q</span> shared by indices <span class="math">u</span> and <span class="math">v</span> (a “wire”) is worth <span class="math">q</span><sup><span class="math">d</span>(<span class="math">u</span>,<span class="math">v</span>)</sup>.</li>
+      <li><strong>Rank becomes length.</strong> A tensor of rank <span class="math">r</span> across a cut can be wired as two hubs joined by one wire of size <span class="math">r</span>. So if a polynomial’s true network is long, but rerouting everything through two nearby hubs is much shorter, then log <span class="math">L</span> must be large to pay the difference.</li>
+      <li><strong>A polynomial that is all wires.</strong> Put <span class="math">k</span> nodes in Euclidean space and join every pair with a wire carrying ℓ bits. Every balanced cut is crossed by a constant fraction of the wires, and hubs near the cut’s centroid save a fixed fraction of the length. Valiant’s completeness theorem lets the permanent simulate this polynomial by substitution. With the parameters tuned, log <span class="math">L</span> grows like (log <span class="math">m</span>)<sup>4/3</sup>.</li>
+      <li><strong>The catch.</strong> Do yardsticks with Euclidean geometry actually exist? Anthropic doesn’t know. It proves that either they do (the “flat” case) or a “contracting” case holds, which it then kills with a separate diagonal argument. OpenAI’s first manuscript appears to build the Euclidean costs directly. Its abstract says a bit shared by two sites costs exactly their distance.</li>
+    </ol>
+  </div>
+
+  <div class="take">
+    <h4>What it does and does not mean</h4>
+    <p>This is not P ≠ NP, and both papers say so. Algebraic lower bounds don’t carry over to Boolean circuits, and no known implication runs that way. <strong>For cryptography:</strong> nothing changes directly. No deployed scheme rests on circuit lower bounds for the permanent. The Fourier result counts gates in one model and won’t speed up the transforms inside ML-KEM, and ω = 9/4 is a galactic result. Aaronson, who calls the Lean certification well beyond journal standards, raised his own credence in P ≠ NP from 95% to 96%. <span class="mine">My read:</span> two labs reaching the same new tool independently, each with a kernel-checked main theorem, makes this unusually credible for a decades-old conjecture. Two gaps remain. Anthropic notes that no machine checks that its Lean statement matches the claim, and lists the differences in an appendix. And I found no named algebraic-complexity specialist who has given a verdict yet.</p>
+  </div>
+
+  <p class="src">Sources: <a href="https://github.com/anthropics/formal-math/tree/vp-vnp/vp-vnp">Anthropic repository and paper</a>, <a href="https://github.com/openai/math/blob/main/history.md">OpenAI release notes</a>, <a href="https://github.com/openai/math/blob/main/CONTENTS.md#family-379">OpenAI family 379 abstracts</a>, <a href="https://github.com/openai/math/blob/main/lean/docs/379.md">OpenAI Lean scope</a>, <a href="https://scottaaronson.blog/?p=10362">Aaronson on VP vs VNP</a>, <a href="https://scottaaronson.blog/?p=10379">Aaronson on ω</a>, <a href="https://arxiv.org/pdf/2611.09716">Doğan et al., arXiv 2611.09716</a>.</p>
+</article>
+
+<article id="lattice">
+  <h3>A quantum algorithm for module lattices, announced by hash</h3>
+  <ul class="chips"><li class="chip soc">Opinion: secondhand reports and a hashed title; the paper was not public at the time of writing</li></ul>
+  <p>Since about 15 November, unverified posts have claimed that an AI lab secretly broke public-key cryptography. On 27 November, Scott Aaronson wrote a satirical post saying he had specific information that the labs would soon release a major result in theoretical cryptanalysis, with no imminent danger to deployed systems. On 28 November, Coinbase said it had seen no evidence of an immediate practical threat. On 29 November, a website appeared for the Cryptography Incident Review Group (CIRG). It lists 21 cryptographers, among them Dan Boneh, Matthew Green, Yael Kalai and Vinod Vaikuntanathan, and a statement page that still reads “not been published yet”. Steve Weis, an Anthropic engineer, shared the site and then clarified that CIRG is independent of Anthropic.</p>
+  <p>On 30 November, Reuters reported that Anthropic was preparing an announcement on the security of post-quantum encryption. Nadim Kobeissi and Charles Hoskinson had earlier posted hashes of a paper title. Michael DeBono guessed the title, and <em>The Block</em> reproduced the SHA3-256 match: “Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings.” Kobeissi says he has seen the paper. He says it is significant, appears to have been found by prompting Claude, and does not affect Bitcoin or Ethereum as deployed. Aaronson, who has not seen it, reads it as quantum algorithms for Ring-LWE and Module-LWE running in time <span class="math">n</span><sup>polylog <span class="math">n</span></sup>, with constants reportedly too large to be practical.</p>
+  <div class="intuition">
+    <h4>The intuition: why “small rank over power-of-two cyclotomics” is the target</h4>
+    <ol>
+      <li><strong>The exact shape of the standards.</strong> ML-KEM and ML-DSA work over ℤ<sub><span class="math">q</span></sub>[<span class="math">x</span>]/(<span class="math">x</span><sup>256</sup>+1), a power-of-two cyclotomic ring, with modules of rank 2 to 4 (ML-KEM) and 4 to 8 (ML-DSA). Falcon’s NTRU lattices are rank-2 modules over the same kind of ring.</li>
+      <li><strong>The rank-1 precedent.</strong> From 2016, Cramer, Ducas, Peikert, Regev and Wesolowski showed that quantum computers can find moderately short vectors in <em>ideal</em> lattices (rank 1) in polynomial time. They used Shor-style computations of the ring’s units and class group. The approximation factor was too weak, and rank ≥ 2 too different, to touch LWE.</li>
+      <li><strong>Structure is the handle.</strong> Classical lattice reduction can barely use the ring’s symmetries. Quantum algorithms can, because the symmetries turn into hidden-subgroup problems. If the title’s promise extends to small-rank modules with good approximation, Module-LWE falls quantumly.</li>
+      <li><strong>What the title leaves out.</strong> Plain LWE without ring structure, such as FrodoKEM, isn’t in it. Neither are code-based or hash-based schemes.</li>
+    </ol>
+  </div>
+  <p><strong>For deployed systems:</strong> nothing breaks today. On every report, this needs a large fault-tolerant quantum computer, and the classical security of ML-KEM is not in question. Hybrid key exchange such as X25519MLKEM768 would still rest on X25519 against classical attackers. But defending against future quantum computers is exactly ML-KEM’s job, so if the result holds, the quantum security of ML-KEM, ML-DSA and probably Falcon is in doubt. The fallbacks would be unstructured LWE, HQC, Classic McEliece and, for signatures, SLH-DSA. <span class="mine">My take:</span> wait for the paper and for CIRG’s statement. The useful detail will be the approximation factor and which ranks are covered, not the headline.</p>
+  <p class="src">Sources: <a href="https://scottaaronson.blog/?p=10387">Aaronson, 27 Nov</a>, <a href="https://scottaaronson.blog/?p=10405">Aaronson, 30 Nov</a>, <a href="https://cirg.org/">CIRG</a>, <a href="https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption"><em>CoinDesk</em></a>, <a href="https://www.theblock.co/news/ecosystems/2026-11-30-cryptographer-says-forthcoming-anthropic-result-does-not-appear-to-affect-bitcoin-or-ethereum-448079"><em>The Block</em></a>, <a href="https://futurism.com/future-society/anthropic-announcement-encryption-discovery"><em>Futurism</em>, citing Reuters</a>.</p>
+</article>
+
+<article id="simplex">
+  <h3>OpenAI claims Smale’s ninth problem: strongly polynomial linear programming</h3>
+  <ul class="chips"><li class="chip co">Company claim: OpenAI</li><li class="chip lean">Machine-checked: Lean, rational inputs only</li><li class="chip pre">Preprints: two manuscripts</li></ul>
+  <p>Also on 24 November, OpenAI posted a deterministic algorithm for linear programming. The number of arithmetic steps is polynomial in the numbers of variables and constraints alone, however large the coefficients are, and for rational data the intermediate numbers stay polynomially long. The same method covers convex quadratic programs and mean-payoff games. A companion manuscript disproves the polynomial Hirsch conjecture. It builds simple rational polytopes with <span class="math">n</span> facets whose graphs have superpolynomial diameter. Lean covers the rational case, with RAM-program instruction counts, and the Hirsch counterexamples. The real-number model that Smale asked about is not formalized. I found no outside verdict.</p>
+  <div class="intuition">
+    <h4>The intuition: counting steps, not digits</h4>
+    <p>The ellipsoid and interior-point methods run in polynomial time, but their step counts grow with the number of digits in the input. “Strongly polynomial” means the count depends only on the dimensions, as with Gaussian elimination. The simplex method would achieve this if some pivot rule needed only polynomially many moves. That requires every polytope to have a polynomial-diameter graph, which the companion paper refutes. So the new algorithm can’t be an edge-walking simplex method.</p>
+  </div>
+  <p><span class="mine">My read:</span> a landmark in theory if it holds, with little practical effect, since interior-point solvers are already fast on real instances.</p>
+  <p class="src">Sources: <a href="https://github.com/openai/math/blob/main/CONTENTS.md#family-380">OpenAI family 380</a>, <a href="https://github.com/openai/math/blob/main/lean/docs/380.md">Lean scope</a>.</p>
+</article>
+
+<article id="riemann">
+  <h3>Follow-up: the Riemann hypothesis proof shrinks to 76,000 lines</h3>
+  <ul class="chips"><li class="chip co">Company claim: Anthropic researchers</li><li class="chip lean">Machine-checked: Lean, several kernels</li><li class="chip pre">Preprint: Rubinstein’s draft, version 2</li></ul>
+  <p>Last week’s claim was 17 million lines of Lean. On 25 November, Luke Sernau, working with Anthropic colleagues and Claude, posted the same five theorems (RH and GRH for Dirichlet L-functions) in two new editions. The readable edition is about 300,000 lines and the compact one about 76,000. Both use only the three standard axioms, and the compact one builds in one to two hours on 12 cores. A community dashboard counts about 25,000 lines and 1,571 theorems in the compact edition’s new argument, on top of roughly 51,000 lines of background. The README says no mathematician has read it through. Rubinstein’s exposition reached version 2 on 22 November, at 265 pages. It reduces the central inequality (M) to thirteen classical hypotheses, none yet proved there, and works the simplest case, the lemniscate, in full. Terence Tao’s first impression is that it uses the full force of the Langlands program.</p>
+  <p><span class="mine">My read:</span> a 99.5% reduction suggests the argument has a compact core, not a brute-force search. A 25,000-line core is something a team of humans can read. The milestone is still a human proof of (M).</p>
+  <p class="src">Sources: <a href="https://github.com/lsernau/grh-lean">Sernau, grh-lean</a>, <a href="https://github.com/nasqret/riemann-rev">riemann-rev dashboard</a>, <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf">Rubinstein draft v2</a>, <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">Tao’s blog</a>.</p>
+</article>
+
+<article id="radar">
+  <h3>On the radar: two more complexity results, and the open-claims check</h3>
+  <ul class="chips"><li class="chip pre">Preprints: arXiv 2611.31236, ECCC TR26-339</li></ul>
+  <p>Two other papers appeared on 23 November. Yupan Liu’s single-author arXiv preprint claims QIP(2) = PSPACE: quantum interactive proofs with just two messages are as powerful as PSPACE, improving the known three-message result. Sanjeev Khanna, Aaron Putterman and Junkai Song claim a deterministic linear-time minimum spanning tree algorithm, the first improvement on Chazelle’s 2000 bound. Aaronson reports that they credit an OpenAI model with the main ideas. Among older claims: the ETH discussion blog has posted nothing since 12 November, and I found no new specialist verdicts on Kakeya, Aaronson–Ambainis or Burungale.</p>
+  <p class="src">Sources: <a href="https://arxiv.org/abs/2611.31236">Liu, arXiv 2611.31236</a>, <a href="https://eccc.weizmann.ac.il/report/2026/339/">Khanna, Putterman and Song, ECCC</a>, <a href="https://ethdiscussion.blog/">ETH discussion blog</a>.</p>
+</article>
+
+<h2 class="group"><span>Physics &amp; chemistry</span><span>about 30%</span></h2>
+
+<article id="navierstokes" class="sci">
+  <h3>Catch-up: Navier–Stokes blowup without a force, claimed with Claude</h3>
+  <ul class="chips"><li class="chip pre">Preprints: Alpöge–Buckmaster; Alpöge–Buckmaster–Coiculescu (Euler)</li><li class="chip lean">Machine-checked: Lean, with gaps noted below</li><li class="chip rev">Expert review: Tao finds the strategy clear, and does not endorse it</li></ul>
+  <p>This came out on 20 November, the same day as the RH claim, and we missed it. Levent Alpöge (Anthropic) and Tristan Buckmaster (NYU) posted a 79-page paper. It claims smooth initial data, in all of space and in a periodic box, for which the <em>unforced</em> 3D Navier–Stokes equations blow up in finite time. OpenAI’s September result needed a finely tuned external force, which many considered a loophole. A companion paper with Matei Coiculescu proves unforced blowup for the 3D Euler equations, and Tao rates it the more digested of the two. Gaps in the Navier–Stokes release: a patch to the Lean statements made on 20 November was not rebuilt. The result also depends on a certificate checked with 128-bit interval arithmetic, and only its hash has been published. The repository has had no commits since. Buckmaster says they rushed for fear of being scooped.</p>
+  <div class="intuition">
+    <h4>The intuition: compute an almost-solution, then prove a real one is nearby</h4>
+    <ol>
+      <li>On a computer, find an approximate flow that copies itself at ever smaller scales and faster times. Such a flow reaches infinite velocity in finite time.</li>
+      <li>Write the true solution as that profile plus an error. Prove that the error stays small, which needs the linearized equations to be stable apart from a few controllable directions.</li>
+      <li>Certify the finite list of numerical inequalities this requires with interval arithmetic. The unreleased certificate does this job.</li>
+    </ol>
+  </div>
+  <p><span class="mine">My take:</span> this is the version of the Clay problem people actually cared about. Until the certificate is out and the patched Lean package is rebuilt, it is a strong claim, not a checked one.</p>
+  <p class="src">Sources: <a href="https://github.com/tristanbuckmaster/navier-stokes/">Navier–Stokes repository</a>, <a href="https://github.com/mcoiculescu/EulerBlowupPublic">Euler repository</a>, <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">Tao’s blog</a>, <a href="https://www.scientificamerican.com/article/ai-just-solved-the-real-navier-stokes-problem/"><em>Scientific American</em></a>.</p>
+</article>
+
+<article id="blackholes" class="sci">
+  <h3>Catch-up: Claude finishes two black-hole calculations</h3>
+  <ul class="chips"><li class="chip co">Company claim: Anthropic</li><li class="chip pre">Preprints: Hexagon 2611.00174 and 2611.00175</li><li class="chip lean">Machine-checked: Lean, modular bootstrap only</li></ul>
+  <p>On 17 November, Anthropic described a side project by its researcher Hongbin Chen, who set Claude agents on 22 candidate problems. Two produced papers. In weakly coupled N=4 super Yang–Mills theory, Claude completed a three-loop calculation left unfinished since 2003. It found that the Hawking–Page transition, from hot gas to black hole, is abrupt, as it is at strong coupling. In 3D gravity, the modular bootstrap gives a ceiling on the mass of the lightest heavy state. Claude found the exact best ceiling the method can give, about <span class="math">c</span>/9.13, and that part is Lean-verified. It still falls short of <span class="math">c</span>/12, the threshold where black holes begin.</p>
+  <div class="intuition">
+    <h4>The intuition: symmetry plus positivity</h4>
+    <p>A 2D quantum theory on a torus must look the same if you swap space and time. Combined with the fact that states are counted with positive weights, this forces some state to lie below a ceiling. Finding the best test function gives the sharpest ceiling.</p>
+  </div>
+  <p class="src">Sources: <a href="https://www.anthropic.com/research/claude-black-hole-physics">Anthropic post</a>, <a href="https://hexagonmath.org/2611.00175v1">Hawking–Page paper</a>, <a href="https://hexagonmath.org/2611.00174v1">modular bootstrap paper</a>.</p>
+</article>
+
+<article id="autonomous" class="sci">
+  <h3>Error correction past break-even, with no measurements at all</h3>
+  <ul class="chips"><li class="chip peer">Peer-reviewed: two <em>Nature Physics</em> papers</li></ul>
+  <p>Two groups stored a logical qubit in the microwave photons of a superconducting cavity and protected it using only continuous drives and engineered dissipation. There were no syndrome measurements and no real-time feedback. Lida Sun and colleagues (Tsinghua) beat their best uncorrected physical qubit by about 4%. Zhongchu Ni and colleagues (International Quantum Academy, Shenzhen) reached about 2 ms, 18% better, and used the same protection to sense a small frequency shift more precisely.</p>
+  <div class="intuition">
+    <h4>The intuition: a refrigerator for errors</h4>
+    <p>Error correction removes entropy. Normally you measure, compute a fix and apply it. Here a designed coupling maps the state after a photon loss back to the code automatically, and dumps the entropy into a helper qubit that is constantly reset. Only single-photon losses are fixed so far.</p>
+  </div>
+  <p><span class="mine">My take:</span> small gains, but a route to bosonic qubits that need less control electronics, alongside last week’s cat qubits. It doesn’t change any cryptographic timeline.</p>
+  <p class="src">Sources: <a href="https://doi.org/10.1038/s41567-026-03528-5">Sun et al.</a>, <a href="https://doi.org/10.1038/s41567-026-03493-z">Ni et al.</a>, <a href="https://phys.org/news/2026-11-qubit-lifetime-error-syndrome.html">phys.org</a>.</p>
+</article>
+
+<details class="script" id="script">
+  <summary>Read the audio script</summary>
+  <p class="pnote">This is the text of the audio briefing, if you’d rather skim it.</p>
+  <button class="ib copybtn" id="copyBtn">Copy script</button>
+  <div class="sc" id="scriptText">
+    <div data-seg="0" data-title="Intro" data-kind="math" data-anchor="">
+      <p>Welcome to Frontier Notes, issue six, for Monday, November thirtieth. This week, two A I labs claim the algebraic version of P versus N P. Then a coming quantum attack on the lattices behind new encryption standards, a claimed answer to Smale’s ninth problem, and three physics stories.</p>
+    </div>
+    <div data-seg="1" data-title="VP vs VNP" data-kind="math" data-anchor="vpvnp">
+      <p>The deep dive. On Monday the twenty-third, Anthropic and OpenAI each posted a proof that the permanent of a matrix cannot be computed by small algebraic circuits, unlike the determinant. This settles a conjecture Leslie Valiant made in nineteen seventy-nine. The next day, OpenAI also claimed that the exponent of matrix multiplication is exactly nine fourths.</p>
+      <p>Both labs build on the same new idea: give the pieces of a tensor positions in space, and measure circuits by distances. These are company claims with machine-checked proofs, but no specialist has given a verdict yet. This does not settle P versus N P, and it does not affect encryption.</p>
+    </div>
+    <div data-seg="2" data-title="Lattices" data-kind="math" data-anchor="lattice">
+      <p>Cryptography. After a week of rumors, reports say Anthropic is about to publish a quantum algorithm for module lattices. That is the structure behind the new post-quantum standards M L KEM and M L D S A. The paper is not out yet, so this is secondhand. Nothing breaks today, because it would need a large quantum computer. But if it holds, those standards would no longer be trusted against the very threat they were built for.</p>
+    </div>
+    <div data-seg="3" data-title="Linear programming" data-kind="math" data-anchor="simplex">
+      <p>OpenAI also claims an algorithm for linear programming whose number of steps depends only on the size of the problem, not the size of the numbers. It also claims that polytopes can have very long shortest paths between corners. These are company claims, partly checked in Lean.</p>
+    </div>
+    <div data-seg="4" data-title="Riemann follow-up" data-kind="math" data-anchor="riemann">
+      <p>A follow-up on the Riemann hypothesis. Anthropic researchers rewrote last week’s seventeen million line proof in about seventy-six thousand lines. It is still machine-checked only, and no mathematician has read it all.</p>
+    </div>
+    <div data-seg="5" data-title="On the radar" data-kind="math" data-anchor="radar">
+      <p>On the radar, new preprints on two-message quantum proofs and linear-time minimum spanning trees, and still no verdict on older claims.</p>
+    </div>
+    <div data-seg="6" data-title="Navier-Stokes" data-kind="sci" data-anchor="navierstokes">
+      <p>Physics. A catch-up from November twentieth. Levent Alpöge and Tristan Buckmaster, working with Claude, claim that fluid flow can blow up in finite time with no outside force. That is the real version of the Navier-Stokes prize problem. It’s a preprint with a partial Lean check. A key computer certificate has not been released.</p>
+    </div>
+    <div data-seg="7" data-title="Black holes" data-kind="sci" data-anchor="blackholes">
+      <p>Anthropic also reports that Claude finished two calculations about black holes in theoretical physics. That’s a company claim, and one part is checked in Lean.</p>
+    </div>
+    <div data-seg="8" data-title="Error correction" data-kind="sci" data-anchor="autonomous">
+      <p>And finally, two peer-reviewed papers show quantum memories that correct their own errors without any measurements, lasting longer than the best unprotected qubit.</p>
+      <p>That’s the briefing. The written version explains how the geometry of tensors leads to the new lower bounds.</p>
+    </div>
+  </div>
+</details>
+
+</main>
+
+<footer>
+  <div class="wrap" style="padding:0">Frontier Notes, issue 6. Compiled by Claude from public announcements, preprints, journals and social media, as of 30 November 2026. Labels describe the status of each claim, not my belief in it; items marked “my read” or “my take” are my own analysis.</div>
+</footer>
+
+<script>
+(function(){
+  var aud = document.getElementById('aud');
+  var meta = {starts:[], dur:0};
+  try{ meta = JSON.parse(document.getElementById('audio-meta').textContent); }catch(e){}
+  var segNodes = Array.prototype.slice.call(document.querySelectorAll('#scriptText [data-seg]'));
+  var titles = segNodes.map(function(n){ return n.getAttribute('data-title'); });
+  var kinds = segNodes.map(function(n){ return n.getAttribute('data-kind') || 'math'; });
+  var anchors = segNodes.map(function(n){ return n.getAttribute('data-anchor') || null; });
+  var dur = meta.dur || 1;
+  var starts = (meta.starts && meta.starts.length === titles.length) ? meta.starts : titles.map(function(_,i){ return i*dur/titles.length; });
+  if(!meta.dur){ document.getElementById('listen').style.display = 'none'; }
+  var track = document.getElementById('track');
+  var btns = [];
+  function segEnd(i){ return i+1 < starts.length ? starts[i+1] : (aud.duration || dur); }
+  titles.forEach(function(t,i){
+    var b = document.createElement('button');
+    b.className = 'seg'; b.setAttribute('data-kind', kinds[i]);
+    b.style.flex = String(Math.max((segEnd(i)-starts[i])/dur, 0.07));
+    b.setAttribute('aria-label','Play from: '+t);
+    b.innerHTML = '<span class="fill"></span><span class="lbl"></span>';
+    b.querySelector('.lbl').textContent = t;
+    b.addEventListener('click', function(){ aud.currentTime = starts[i] + 0.01; play(); });
+    track.appendChild(b); btns.push(b);
+  });
+  var playBtn = document.getElementById('playBtn');
+  var icoPlay = document.getElementById('icoPlay'), icoPause = document.getElementById('icoPause');
+  var nowTitle = document.getElementById('nowTitle'), nowSub = document.getElementById('nowSub');
+  var rateSel = document.getElementById('rate');
+  function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  var r = load('fn-rate'); if(r){ rateSel.value = r; }
+  function applyRate(){ aud.playbackRate = parseFloat(rateSel.value) || 1; }
+  applyRate();
+  function cur(){ var t = aud.currentTime, i = 0; for(var k=0;k<starts.length;k++){ if(t >= starts[k]) i = k; } return i; }
+  function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+  function paint(){
+    var i = cur(), t = aud.currentTime, playing = !aud.paused && !aud.ended;
+    btns.forEach(function(b,k){
+      var f = b.querySelector('.fill');
+      var pct = k < i ? 100 : (k > i ? 0 : Math.min(100, 100*(t-starts[k])/(segEnd(k)-starts[k])));
+      f.style.width = pct + '%';
+      b.classList.toggle('done', k < i);
+      b.classList.toggle('active', k === i && t > 0.05);
+    });
+    if(t < 0.05 && !playing){ nowTitle.textContent = 'Audio briefing, about 3 minutes'; nowSub.textContent = 'Tap a segment to jump to a story'; }
+    else { nowTitle.textContent = (playing ? 'Playing: ' : 'Paused: ') + titles[i]; nowSub.textContent = 'Story ' + (i+1) + ' of ' + titles.length + ', ' + fmt(t) + ' / ' + fmt(aud.duration || dur); }
+    icoPlay.style.display = playing ? 'none' : ''; icoPause.style.display = playing ? '' : 'none';
+    playBtn.setAttribute('aria-label', playing ? 'Pause audio briefing' : 'Play audio briefing');
+  }
+  function play(){ applyRate(); var p = aud.play(); if(p && p.catch) p.catch(function(){ nowSub.textContent = 'Tap play again to start audio'; }); }
+  playBtn.addEventListener('click', function(){ if(aud.paused) play(); else aud.pause(); });
+  document.getElementById('prevBtn').addEventListener('click', function(){
+    var i = cur(); var target = (aud.currentTime - starts[i] > 3) ? i : Math.max(0, i-1);
+    aud.currentTime = starts[target] + 0.01; paint();
+  });
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    var i = Math.min(starts.length-1, cur()+1); aud.currentTime = starts[i] + 0.01; paint();
+  });
+  rateSel.addEventListener('change', function(){ store('fn-rate', rateSel.value); applyRate(); });
+  ['timeupdate','play','pause','ended','seeked','loadedmetadata'].forEach(function(e){ aud.addEventListener(e, paint); });
+  aud.addEventListener('ended', function(){ nowTitle.textContent = 'Finished. Thanks for listening'; });
+  if('mediaSession' in navigator){
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({title:document.title, artist:'Frontier Notes', album:'Audio briefing'});
+      navigator.mediaSession.setActionHandler('play', play);
+      navigator.mediaSession.setActionHandler('pause', function(){ aud.pause(); });
+      navigator.mediaSession.setActionHandler('nexttrack', function(){ document.getElementById('nextBtn').click(); });
+      navigator.mediaSession.setActionHandler('previoustrack', function(){ document.getElementById('prevBtn').click(); });
+      navigator.mediaSession.setActionHandler('seekbackward', function(){ aud.currentTime = Math.max(0, aud.currentTime-15); });
+      navigator.mediaSession.setActionHandler('seekforward', function(){ aud.currentTime = Math.min(aud.duration||dur, aud.currentTime+15); });
+    }catch(e){}
+  }
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = document.getElementById('scriptText').innerText; var btn = this;
+    function ok(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent='Copy script'; }, 1800); }
+    function fallback(){ var rg = document.createRange(); rg.selectNodeContents(document.getElementById('scriptText')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg); btn.textContent = 'Selected. Copy it from the menu'; }
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok, fallback); } else fallback(); }catch(e){ fallback(); }
+  });
+  paint();
+  var hsh = (location.hash||'').replace('#','');
+  if(hsh){ var el = document.getElementById(hsh); if(el){ if(hsh==='script') el.open = true; setTimeout(function(){ el.scrollIntoView(); }, 50); } }
+})();
+</script>
+</body>
+</html>
