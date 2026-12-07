@@ -5,7 +5,8 @@
     "2026-11-09",
     "2026-11-16",
     "2026-11-23",
-    "2026-11-30"
+    "2026-11-30",
+    "2026-12-07"
   ],
   "items": [
     {
@@ -396,17 +397,90 @@
       "labels": [
         "Peer-reviewed"
       ]
+    },
+    {
+      "title": "Follow-up: Anthropic publishes 'Galactic quasi-polynomial quantum algorithms for integral and module lattices' + 3 companion papers, Lean (132 statements); CIRG initial assessment; Lyubashevsky (IBM); NIST confident",
+      "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+      "date": "2026-11-30",
+      "labels": [
+        "Preprint",
+        "Company claim",
+        "Machine-checked",
+        "Expert review"
+      ]
+    },
+    {
+      "title": "NSA advisory (1-2 Dec), industry statement, NIST statement, Chrome/Microsoft distrust of P-256 CA keys by March 2027; Anthropic-OpenAI joint statement confirming undisclosed weaknesses in deployed cryptography (5 Dec)",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "date": "2026-12-05",
+      "labels": [
+        "Company claim",
+        "Opinion"
+      ]
+    },
+    {
+      "title": "OpenAI family 381: exotic four-spheres (Khovanov skein lasagna; nonabelian monopoles), smooth 4D Poincare conjecture false; smooth unknotting conjecture false",
+      "url": "https://github.com/openai/math/blob/main/CONTENTS.md#family-381",
+      "date": "2026-12-04",
+      "labels": [
+        "Company claim",
+        "Preprint",
+        "Machine-checked"
+      ]
+    },
+    {
+      "title": "Meta: AI-assisted cryptanalysis of AEGIS-128L (4-round keystream and 6-round 2^32 state distinguishers; full cipher intact)",
+      "url": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/",
+      "date": "2026-12-02",
+      "labels": [
+        "Company claim"
+      ]
+    },
+    {
+      "title": "Radar: GRH Polymath (Sahay, Sawin, Silberman); Fortnow on VP != VNP (via Quanta); EFX counterexample by SAT solver (Akrami, Mehlhorn et al.; Suzuki-Mackenzie with Codex)",
+      "url": "https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/",
+      "date": "2026-12-02",
+      "labels": [
+        "Expert review",
+        "Preprint",
+        "Opinion"
+      ]
+    },
+    {
+      "title": "Google DeepMind and Molecule.one: Gemini-proposed one-pot C-C coupling via reductive amination and DPPH nitrogen deletion (ChemRxiv)",
+      "url": "https://techcrunch.com/2026/11/30/ai-is-close-to-making-real-world-scientific-discoveries-on-its-own/",
+      "date": "2026-11-30",
+      "labels": [
+        "Preprint",
+        "Company claim"
+      ]
+    },
+    {
+      "title": "Segal et al.: optical time reflection in indium-doped CdO (Science)",
+      "url": "https://doi.org/10.1126/science.aek6411",
+      "date": "2026-12-04",
+      "labels": [
+        "Peer-reviewed"
+      ]
+    },
+    {
+      "title": "Morin, Dubin et al.: supersolid crystals of dipolar excitons in a lattice (Nature Physics)",
+      "url": "https://doi.org/10.1038/s41567-026-03522-x",
+      "date": "2026-12-04",
+      "labels": [
+        "Peer-reviewed"
+      ]
     }
   ],
   "open_claims": [
     {
       "claim": "ETH is false (OpenAI and Anthropic)",
-      "status": "Lean-checked; both developments independently replayed (Toledo, kernel + nanoda), machine-model translation informal; review group (Impagliazzo, Paturi, Williams) running a discussion blog, not endorsing; simpler proofs by Kintali and O'Donnell; Fortnow: safe to assume (opinion); as of 2026-11-09 blog collecting Lean replications (Zane) and consequences (Paturi, 1 Nov), still no verdict; 12 Nov: blog posted OpenAI's prompt (asked for refutation of deterministic SETH with specific target); still no verdict as of 2026-11-16; no new blog posts and no verdict as of 2026-11-23; still no new posts or verdict as of 2026-11-30",
+      "status": "Lean-checked; both developments independently replayed (Toledo, kernel + nanoda), machine-model translation informal; review group (Impagliazzo, Paturi, Williams) running a discussion blog, not endorsing; simpler proofs by Kintali and O'Donnell; Fortnow: safe to assume (opinion); as of 2026-11-09 blog collecting Lean replications (Zane) and consequences (Paturi, 1 Nov), still no verdict; 12 Nov: blog posted OpenAI's prompt (asked for refutation of deterministic SETH with specific target); still no verdict as of 2026-11-16; no new blog posts and no verdict as of 2026-11-23; still no new posts or verdict as of 2026-11-30; still no new posts or verdict as of 2026-12-07",
       "watch": "review group statement or virtual meeting, errors found, conference announcement"
     },
     {
       "claim": "Local smoothing, Kakeya and Stein restriction in all dimensions (OpenAI)",
-      "status": "Lean proof per OpenAI; no outside expert verdict found as of 2026-11-30",
+      "status": "Lean proof per OpenAI; no outside expert verdict found as of 2026-12-07",
       "watch": "harmonic analysts' comments (Guth, Wang, Zahl, Tao), whether formal statement matches the conjecture"
     },
     {
@@ -436,7 +510,7 @@
     },
     {
       "claim": "AI will weaken lattice crypto within two years (Buterin)",
-      "status": "prediction; as of 2026-11-30 an Anthropic paper on quasi-polynomial QUANTUM algorithms for Ring/Module-LWE is reported imminent (hash-confirmed title) but unpublished; no classical attack on ML-KEM/ML-DSA known",
+      "status": "prediction; Anthropic lattice papers published 30 Nov (quantum, galactic, exponential in rank; see separate entry); no classical attack on ML-KEM/ML-DSA known; separate undisclosed weaknesses in deployed (non-PQ) cryptography confirmed by Anthropic and OpenAI on 5 Dec",
       "watch": "Anthropic paper, CIRG statement, NIST response"
     },
     {
@@ -446,7 +520,7 @@
     },
     {
       "claim": "Aaronson-Ambainis conjecture: influence >= c Var^{5/2}/d^6 (PSI, non-public Anthropic model)",
-      "status": "Lean-checked (standard axioms, lean4lean second check); Aaronson believes it correct (blog, 8 Nov); PSI says Stanford group (Blanc, Docter, Strassle, Tan) reviewed it, not confirmed by them directly; as of 2026-11-16 PSI says Stanford group sent comments and is writing exposition; nothing from the group directly; nothing from the group directly as of 2026-11-23; nothing new as of 2026-11-30",
+      "status": "Lean-checked (standard axioms, lean4lean second check); Aaronson believes it correct (blog, 8 Nov); PSI says Stanford group (Blanc, Docter, Strassle, Tan) reviewed it, not confirmed by them directly; as of 2026-11-16 PSI says Stanford group sent comments and is writing exposition; nothing from the group directly; nothing from the group directly as of 2026-11-23; nothing new as of 2026-11-30; nothing new as of 2026-12-07",
       "watch": "Stanford exposition, audit of PrintedConjecture statement, peer review"
     },
     {
@@ -466,7 +540,7 @@
     },
     {
       "claim": "Hilbert's tenth problem over Q is undecidable; Z is Diophantine in Q (OpenAI manuscript; Glazer et al.; Burungale; Sun; Kozachinskiy-Pasten-Vidaux conditional)",
-      "status": "OpenAI 62-page manuscript unformalized and unreviewed; Glazer et al. polynomial down to 196 variables, degree 4, Lean incomplete (sorry), AI-audited only; Sun 26 unknowns (16 under abc) improving on Conant et al.; Burungale independent unconditional proof avoiding OpenAI's new inputs (12 Nov); no specialist verdict as of 2026-11-23; no verdict as of 2026-11-30",
+      "status": "OpenAI 62-page manuscript unformalized and unreviewed; Glazer et al. polynomial down to 196 variables, degree 4, Lean incomplete (sorry), AI-audited only; Sun 26 unknowns (16 under abc) improving on Conant et al.; Burungale independent unconditional proof avoiding OpenAI's new inputs (12 Nov); no specialist verdict as of 2026-11-23; no verdict as of 2026-11-30; no verdict as of 2026-12-07",
       "watch": "expert assessment of Burungale's proof, Lean completion, peer review; consequences (Mazur's conjecture false)"
     },
     {
@@ -496,7 +570,7 @@
     },
     {
       "claim": "Riemann hypothesis and GRH for Dirichlet L-functions (Alpöge with Claude, 20 Nov)",
-      "status": "~17M-line Lean proof of Mathlib's RiemannHypothesis plus Dirichlet GRH, standard axioms only; accepted by Lean kernel, nanoda, lean4lean, con-leche, con-ron, comparator (Sutherland log); Lean FRO and Mathlib Initiative joint statement of full confidence (21 Nov); no human-readable proof; Rubinstein-directed AI-written exposition reduces zeta case to inequality (M), not yet proved there; Maynard (to Nature): historic if it checks out; Granville: release 'garbled'; no peer review; 25 Nov: Sernau et al. (Anthropic) compact 76k-line and readable 300k-line editions, standard axioms, checker reports pass; Rubinstein v2 (22 Nov, 265 pp) reduces (M) to 13 classical hypotheses, lemniscate case in full; Tao: uses Langlands machinery; still no human proof of (M)",
+      "status": "~17M-line Lean proof of Mathlib's RiemannHypothesis plus Dirichlet GRH, standard axioms only; accepted by Lean kernel, nanoda, lean4lean, con-leche, con-ron, comparator (Sutherland log); Lean FRO and Mathlib Initiative joint statement of full confidence (21 Nov); no human-readable proof; Rubinstein-directed AI-written exposition reduces zeta case to inequality (M), not yet proved there; Maynard (to Nature): historic if it checks out; Granville: release 'garbled'; no peer review; 25 Nov: Sernau et al. (Anthropic) compact 76k-line and readable 300k-line editions, standard axioms, checker reports pass; Rubinstein v2 (22 Nov, 265 pp) reduces (M) to 13 classical hypotheses, lemniscate case in full; Tao: uses Langlands machinery; still no human proof of (M); GRH Polymath launched 24 Nov (Sahay, Sawin, Silberman, public Zulip); by 3 Dec several expositions incl. AI-written 661- and 2,692-page ones, none human-verified; no human proof of (M) as of 2026-12-07",
       "watch": "human proof of (M), simplifications, extension to Hecke/automorphic L-functions, number theorists' verdicts, Alpöge write-up"
     },
     {
@@ -521,13 +595,13 @@
     },
     {
       "claim": "VP != VNP over every field (Anthropic/Claude; OpenAI) and OpenAI Euclidean tensor family (omega = 9/4, Fourier N(log N)^{1/2+o(1)}, sunflowers, Valiant hierarchy)",
-      "status": "Anthropic main theorem Lean-checked with Comparator and nanoda, statement fidelity unaudited, no human check; OpenAI Lean covers superpolynomial bounds, hierarchy, omega=9/4 division-free, but not explicit constants or sunflower base; Dogan-Lysikov-Sakabe-Walter exposition of 9/4; Aaronson positive (opinion); no named specialist verdict as of 2026-11-30",
+      "status": "Anthropic main theorem Lean-checked with Comparator and nanoda, statement fidelity unaudited, no human check; OpenAI Lean covers superpolynomial bounds, hierarchy, omega=9/4 division-free, but not explicit constants or sunflower base; Dogan-Lysikov-Sakabe-Walter exposition of 9/4; Aaronson positive (opinion); no named specialist verdict as of 2026-11-30; Fortnow (via Quanta, 3 Dec) calls it the year's most important complexity result (opinion on importance, not a check); still no named specialist verdict on correctness as of 2026-12-07",
       "watch": "algebraic complexity experts' assessment, statement audits, relation to relativization/algebrization"
     },
     {
-      "claim": "Quasi-polynomial quantum algorithm for Ring-LWE/Module-LWE over power-of-two cyclotomics, small rank (reported Anthropic paper)",
-      "status": "unpublished as of 2026-11-30 afternoon UTC; title confirmed by hash (Kobeissi, Hoskinson; DeBono guess; The Block); Kobeissi says he has seen it; Aaronson describes n^polylog(n) with impractical constants; Reuters reports announcement planned; CIRG statement unpublished",
-      "watch": "paper release, ranks and approximation factor covered, Falcon/NTRU, CIRG and NIST statements"
+      "claim": "Quasi-polynomial quantum algorithms for module lattices over power-of-two cyclotomics, time 2^(c k^8 log^2 n) for Module-LWE; quantum ZLIP; NTRU key recovery (Anthropic, 'Galactic...' + 3 companion papers)",
+      "status": "published 30 Nov with Lean (132 main statements, kernel + nanoda; statement fidelity left to readers; custom quantum RAM model); CIRG initial assessment (30 Nov): far costlier than known attacks on ML-KEM/ML-DSA, asymptotic impact, expects improvements, does not claim to have verified proofs; Lyubashevsky: >2^1000 quantum ops at lowest levels; NIST (3 Dec) confident in PQC standards; Stephens-Davidowitz: hard to follow, not yet well understood; Falcon not assessed",
+      "watch": "human verification, improved rank dependence, Falcon/FN-DSA assessment, further CIRG statements"
     },
     {
       "claim": "Strongly polynomial LP (Smale's 9th) and superpolynomial polytope diameter (OpenAI)",
@@ -536,7 +610,7 @@
     },
     {
       "claim": "Unforced 3D Navier-Stokes blowup (Alpoge-Buckmaster) and unforced Euler blowup (Alpoge-Buckmaster-Coiculescu)",
-      "status": "preprints with Lean; NS: patch of 20 Nov not rebuilt, interval-arithmetic certificate unreleased (hash only), no commits since; Tao: strategy broadly clear, more work needed; Euler more digested; no independent confirmation",
+      "status": "preprints with Lean; NS: patch of 20 Nov not rebuilt, interval-arithmetic certificate unreleased (hash only), no commits since; Tao: strategy broadly clear, more work needed; Euler more digested; no independent confirmation; still no commits or certificate as of 2026-12-07",
       "watch": "certificate release, rebuilt Lean package, PDE experts' assessment, Clay"
     },
     {
@@ -548,6 +622,26 @@
       "claim": "QIP(2) = PSPACE (Liu); deterministic linear-time MST (Khanna-Putterman-Song)",
       "status": "preprints, no outside review",
       "watch": "expert checks"
+    },
+    {
+      "claim": "Undisclosed mathematical weaknesses in some deployed internet cryptography (Anthropic and OpenAI, separately; NSA advisory 1-2 Dec)",
+      "status": "joint statement 5 Dec, methods and timelines withheld, 'not an immediate threat'; does not affect NIST PQC standards; unrelated to lattice papers; NSA/ONCD/CISA: no immediate widespread threat; Chrome distrusts ECDSA P-256 CA keys from 15 Mar 2027, Microsoft Edge same, Windows removes P-256 roots Feb 2027; Valsorda and Schneier infer 256-bit elliptic curves (opinion); affected algorithms unconfirmed",
+      "watch": "disclosure of algorithms and attack costs, RSA status, NIST revised deprecation timeline, independent rediscovery"
+    },
+    {
+      "claim": "Smooth 4D Poincare conjecture false: exotic four-spheres (OpenAI family 381, 6 manuscripts); smooth unknotting conjecture for 2-knots false",
+      "status": "Lean proves existence of exotic S^4 via torus fillings + monopole count (route differs from papers), catalog review status unchecked, definitions unaudited; no topologist verdict as of 2026-12-07",
+      "watch": "four-manifold topologists' assessment, audit of Lean definitions, check of Khovanov argument"
+    },
+    {
+      "claim": "AEGIS-128L round-reduced distinguishers (Meta, AI-assisted)",
+      "status": "company blog; 4-round keystream result measured not proved (Gueron proof forthcoming); 6-round state result proved; paper in preparation",
+      "watch": "paper, proof"
+    },
+    {
+      "claim": "Gemini-proposed one-pot C-C coupling via nitrogen deletion (DeepMind, Molecule.one)",
+      "status": "ChemRxiv preprint, not peer reviewed; human chemists co-designed later experiments and fixed errors",
+      "watch": "peer review, scope and yields"
     }
   ]
 }
